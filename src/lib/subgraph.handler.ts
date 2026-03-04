@@ -4,10 +4,15 @@ import type { Agent, Feedback, AgentStats, AgentWithDetails } from "@/types/agen
 // Re-export types for convenience
 export type { Agent, Feedback, AgentStats, AgentWithDetails };
 
-// Subgraph endpoint for Sepolia
-const SUBGRAPH_URL =
-    "https://gateway.thegraph.com/api/00a452ad3cd1900273ea62c1bf283f93/subgraphs/id/6wQRC7geo9XYAhckfmfo8kbMRLeWU8KQd3XsJqFKmZLT";
-const client = new GraphQLClient(SUBGRAPH_URL);
+// Subgraph endpoint for Sepolia - requires API key
+// Get your free API key at https://thegraph.com/studio/
+const SUBGRAPH_URL = process.env.THEGRAPH_API_KEY 
+    ? `https://gateway.thegraph.com/api/${process.env.THEGRAPH_API_KEY}/subgraphs/id/6wQRC7geo9XYAhckfmfo8kbMRLeWU8Qd3XsJqFKmZLT`
+    : "https://gateway.testnet.thegraph.com/api/subgraphs/id/6wQRC7geo9XYAhckfmfo8kbMRLeWU8KQd3XsJqFKmZLT";
+
+const client = new GraphQLClient(SUBGRAPH_URL, {
+    headers: process.env.THEGRAPH_API_KEY ? { Authorization: `Bearer ${process.env.THEGRAPH_API_KEY}` } : {}
+});
 
 // GraphQL fragment for agent fields (reduces duplication)
 const AGENT_FIELDS = `

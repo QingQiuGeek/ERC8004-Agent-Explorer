@@ -1,7 +1,18 @@
 A demo application for exploring autonomous AI agents registered on the ERC-8004 protocol. Built as a learning resource for developers wanting to integrate with the ERC-8004 agent registry.
 
+## 启动
+
+```bash
+
+npm install
+
+npm run dev
+
+```
+
 ## Tech Stack
 
+- **nodejs** - v22.22.0
 - **Next.js 15** - App Router, Server Components
 - **React 19** - Client components where needed
 - **TypeScript** - Full type safety

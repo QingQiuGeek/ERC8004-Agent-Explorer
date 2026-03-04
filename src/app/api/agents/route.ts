@@ -34,8 +34,17 @@ export async function GET(request: NextRequest) {
         });
     } catch (error) {
         console.error("[Agents API] Error:", error);
+        const errorMessage = error instanceof Error ? error.message : "Unknown error";
+        const isNetworkError = errorMessage.includes("ECONNRESET") || errorMessage.includes("fetch failed");
+        
         return NextResponse.json(
-            { success: false, error: error instanceof Error ? error.message : "Unknown error", items: [] },
+            { 
+                success: false, 
+                error: isNetworkError 
+                    ? "Unable to connect to The Graph subgraph. Please check your network or add THEGRAPH_API_KEY in .env.local (get free key at https://thegraph.com/studio/)"
+                    : errorMessage, 
+                items: [] 
+            },
             { status: 500 }
         );
     }
